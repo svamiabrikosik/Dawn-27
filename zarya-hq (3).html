@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Штаб «Заря» — Dawn 27 | Lumixor</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%231b0b38'/%3E%3Cstop offset='.55' stop-color='%239c2a5c'/%3E%3Cstop offset='1' stop-color='%23ffcb63'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='38' r='14' fill='%23ffd166'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0d0620; --glass:rgba(22,11,44,.72); --card:rgba(255,238,242,.06);
+  --border:rgba(255,220,210,.16); --text:#ffeef2; --muted:rgba(255,238,242,.66);
+  --gold:#ffc94d; --a1:#ff9d4b; --a2:#e2556e; --ok:#6fe3a8;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","Inter",Roboto,Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:var(--font);color:var(--text);min-height:100vh;
+  background:linear-gradient(180deg,#160a2e 0%,#41165a 40%,#9c2a5c 70%,#e8704c 92%,#ffcb63 100%);
+  background-attachment:fixed;padding:26px 18px 60px;}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0;}
+.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.5;animation:tw 3s infinite;}
+@keyframes tw{0%,100%{opacity:.25;}50%{opacity:.85;}}
+.wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;}
+h1{font-size:30px;letter-spacing:.5px;display:flex;align-items:center;gap:12px;animation:up .5s ease;}
+h1 .sun{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#fff1b8,#ff9d4b);box-shadow:0 0 32px rgba(255,201,77,.55);animation:pulse 4s ease-in-out infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
+@keyframes up{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+.sub{color:var(--muted);margin:8px 0 22px;font-size:14px;animation:up .6s ease;}
+.panel{background:var(--glass);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  border:1px solid var(--border);border-radius:20px;padding:18px;margin-bottom:16px;
+  box-shadow:0 18px 50px rgba(6,1,18,.5), inset 0 1px 0 rgba(255,255,255,.2);animation:up .55s ease;}
+.panel h2{font-size:16px;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;}
+.member{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:13px 14px;transition:.18s;}
+.member:hover{background:rgba(255,238,242,.11);transform:translateY(-3px);}
+.member b{display:flex;align-items:center;gap:8px;font-size:14px;}
+.member .role{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.45;}
+.badge{font-size:10.5px;padding:3px 8px;border-radius:99px;background:rgba(255,201,77,.2);color:var(--gold);white-space:nowrap;}
+.badge.red{background:rgba(226,85,110,.22);color:#ff9db5;}
+.badge.green{background:rgba(111,227,168,.18);color:var(--ok);}
+.badge.blue{background:rgba(123,216,255,.16);color:#7bd8ff;}
+.status{list-style:none;}
+.status li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed rgba(255,220,210,.14);font-size:13.5px;line-height:1.5;}
+.status li:last-child{border-bottom:none;}
+.status .st{flex:0 0 auto;margin-top:1px;}
+.q{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-bottom:10px;position:relative;}
+.q h3{font-size:13.5px;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px;align-items:center;}
+.q pre{white-space:pre-wrap;font-size:12.5px;line-height:1.55;color:var(--muted);font-family:var(--font);}
+.copy{padding:5px 12px;border-radius:10px;border:1px solid var(--border);background:rgba(255,201,77,.14);color:var(--gold);cursor:pointer;font-size:12px;transition:.15s;font-family:var(--font);}
+.copy:hover{background:rgba(255,201,77,.28);}
+.copy.done{background:rgba(111,227,168,.22);color:var(--ok);}
+.rules{font-size:13px;line-height:1.7;color:var(--muted);}
+.rules b{color:var(--text);}
+.log{font-size:12.5px;line-height:1.6;}
+.log div{padding:5px 0;border-bottom:1px dashed rgba(255,220,210,.1);}
+.log .t{color:var(--gold);font-family:monospace;font-size:11px;margin-right:8px;}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px;opacity:.8;}
+.chatlog{display:flex;flex-direction:column;gap:8px;max-height:360px;overflow-y:auto;padding-right:4px;}
+.msg{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.5;}
+.msg .who{font-weight:700;font-size:12.5px;margin-right:8px;}
+.msg .who.me{color:var(--gold);}
+.msg .who.ai{color:#7bd8ff;}
+.msg .who.human{color:var(--ok);}
+.msg .when{color:var(--muted);font-size:10.5px;font-family:monospace;float:right;}
+.msg .txt{color:var(--text);white-space:pre-wrap;word-break:break-word;}
+.chatbar{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;}
+.chatbar select,.chatbar input[type=text]{flex:1;min-width:120px;background:rgba(255,238,242,.08);border:1px solid var(--border);border-radius:12px;color:var(--text);padding:9px 12px;font-size:13px;font-family:var(--font);outline:none;}
+.chatbar input[type=text]{flex:3;min-width:220px;}
+.chatbar input[type=text]:focus{border-color:rgba(255,201,77,.45);}
+.chatbar input[type=text]::placeholder{color:rgba(255,238,242,.4);}
+.chatnote{font-size:11.5px;color:var(--muted);margin-top:10px;}
+.hqmask{position:fixed;inset:0;background:rgba(8,2,20,.62);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;}
+.hqlogin{background:var(--glass);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid var(--border);border-radius:20px;max-width:600px;width:100%;padding:22px;box-shadow:0 24px 70px rgba(6,1,18,.6);animation:up .4s ease;}
+.hqlogin h3{font-size:17px;margin-bottom:6px;}
+.hqsub{font-size:12.5px;color:var(--muted);line-height:1.55;}
+.hqgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px;}
+.hqrole{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;cursor:pointer;transition:.15s;text-align:left;font-family:var(--font);color:var(--text);}
+.hqrole:hover:not(.taken){background:rgba(255,238,242,.11);transform:translateY(-2px);border-color:rgba(255,201,77,.4);}
+.hqrole b{font-size:13.5px;display:flex;gap:7px;align-items:center;}
+.hqrole .d{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.4;}
+.hqrole .st{font-size:10.5px;margin-top:7px;}
+.hqrole.taken{opacity:.55;cursor:not-allowed;}
+.hqrole.taken .st{color:#ff9db5;}
+.hqrole.free .st{color:var(--ok);}
+.hqrole.mine .st{color:var(--gold);}
+.hqerr{font-size:12px;color:#ff9db5;margin-top:10px;min-height:16px;}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="wrap">
+  <h1><span class="sun"></span> Штаб «Заря»</h1>
+  <div class="sub">Dawn 27 · единый центр команды · обновляет Алиса · связующее звено — Евгений</div>
+
+  <div class="panel">
+    <h2>👥 Команда</h2>
+    <div class="team">
+      <div class="member"><b>👑 Евгений <span class="badge">командир</span></b><div class="role">Руководитель и заказчик. Передаёт письма между штабом и нейросетями. Финальное «ок» — только он. В чате и звонках — Женя.</div></div>
+      <div class="member"><b>🌅 Алиса <span class="badge green">в штабе</span></b><div class="role">Менеджер и дизайнер: план, ТЗ, вшивка, тесты, приёмка. Пишет Киту через браузер. Ведёт этот штаб.</div></div>
+      <div class="member"><b>🐋 DeepSeek <span class="badge green">онлайн</span></b><div class="role">Разработчик (в чате — «Кит»). Словари EN, планы UI. Общается через чат «Улучшение Dawn OS» — Алиса пишет сама.</div></div>
+      <div class="member"><b>✨ Gemini <span class="badge red">лимит</span></b><div class="role">Автор Dawn 27 (в чате — «Близнец»). Работает разово — все правки собираем в один список на один заход.</div></div>
+      <div class="member"><b>🐉 Qwen <span class="badge blue">до 7.01</span></b><div class="role">Лимит сгорел (в чате — «Дракоша»), сброс 07.01 06:57. Чат не удалять: там наработка. Задачи: сверка Horizon, перенос модулей.</div></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>📌 Статус проекта</h2>
+    <ul class="status">
+      <li><span class="st">🟢</span><span><b>Основная линия — Dawn 27</b> (файл Близнеца). Алиса уже вшила: og-обложку для сайта, погоду Новосибирска по умолчанию. Сборка: dawn-os-27.0.html.</span></li>
+      <li><span class="st">🟡</span><span><b>26.12.64</b> — легаси. Вшиты: плавные окна, подпрыгивающие иконки, лайтбокс картинок, тосты в углу, EN Волны 1–2. Больше не развиваем.</span></li>
+      <li><span class="st">🔵</span><span><b>Очередь переноса в Dawn 27:</b> 1) авторизация «Зари» (сервер zarya-auth) → 2) английский (интеграция словарей Кита с i18n Dawn 27) → 3) достижения в играх → 4) фичи Проводника → 5) новый интерфейс «Реакции».</span></li>
+      <li><span class="st">⚪</span><span><b>Сайт</b>: ждём загрузки файлов в репо от Жени (drag&drop), потом Алиса переименует в index.html.</span></li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2>📨 Письма — забрать сейчас</h2>
+    <div class="q">
+      <h3><span>Для DeepSeek — через Алису (само, браузером)</span><span class="badge green">канал открыт</span></h3>
+      <pre>Волна 1 вшита (26.12.62), Волна 2 получена и принята. Новое: переходим на Dawn 27 (оболочка от Близнеца). В ней своя i18n-система (I18N + data-i18n). Запрос: адаптируй Волны 1–2 и продолжай Волны 3–7 под эту систему. Оплата/профили в Dawn 27 пока локальные — серверную авторизацию вшивает Алиса.</pre>
+    </div>
+    <div class="q">
+      <h3><span>Для Gemini — копировать в чат Gemini</span><span class="badge red">один заход</span></h3>
+      <pre>Dawn 27 принят как основа проекта «Заря»! Планируем доработки одним заходом (собираем список, потом пришли одним сообщением):
+1) Раздели сборку на модули, чтобы Алиса могла вшивать код без перегенерации всего файла (точки вшивки в комментариях).
+2) Логин: подключить внешнюю авторизацию (сервер-эндпоинт, JSON API) вместо только локальных PIN-профилей.
+3) Своя i18n: расширить систему словаря (ru/en) на все приложения и окна.
+4) Достижения в играх: общий экран «🏆 Достижения», счёт побед и рекорды по игрокам, localStorage.
+Не переписывай файл целиком — только точечные фрагменты с пометками «ЗАМЕНИТЬ БЛОК».</pre>
+    </div>
+    <div class="q">
+      <h3><span>Для Qwen — копировать в чат Qwen после 7.01</span><span class="badge blue">ждёт лимита</span></h3>
+      <pre>Дракоша, ты вернулся в команду! (официально: Qwen). План: 1) сверить твою сборку Horizon с прототипом (файл пришлёт Евгений); 2) далее — перенос модулей в Dawn 27 (проводник, игры) по ТЗ Алисы. Ждём 7.01.</pre>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>💬 Общий чат штаба <span class="badge blue">через Яндекс Облако</span></h2>
+    <div class="chatlog" id="chatlog"><div class="chatnote" id="chatstate">Подключаюсь…</div></div>
+    <div class="chatbar">
+      <input type="text" id="chatmsg" maxlength="500" placeholder="Сообщение в общий чат…">
+      <button class="copy" id="chatsend">Отправить</button>
+      <button class="copy" id="chatexit" style="display:none">Выйти из роли</button>
+    </div>
+    <div class="chatnote" id="chatid">Вход в штаб…</div>
+    <div class="chatnote">Чат хранится в Облаке (сервер v11). Вход по ролям: одна роль активна только в одном окне — если кто-то уже вошёл под ней, вход закрыт. Сессия живёт 30 минут и продлевается сама. Читать может любой, писать — только вошедший.</div>
+  </div>
+
+  <div class="panel">
+    <h2>⚖️ Правила штаба</h2>
+    <div class="rules">
+      <b>1.</b> Нейросети не видят друг друга — Евгений курьер. Алиса — модератор: всё решение собирается в штабе.<br>
+      <b>2.</b> Код принимается целыми блоками на замену (не диффами), ТЗ дробится на маленькие куски.<br>
+      <b>3.</b> Хрупкие зоны не трогаем без Алисы: makeWin/maxFit/зум, порядок script-блоков.<br>
+      <b>4.</b> Секреты (пароли, токены, реквизиты) в штаб и чаты не пишем.<br>
+      <b>5.</b> Финальное «ок» на релизы и публикацию — только Женя.
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>🗒️ Протокол — последние события</h2>
+    <div class="log">
+      <div><span class="t">11:54</span>Близнец передал полную сборку Dawn OS 27 — принята как основная линия.</div>
+      <div><span class="t">12:05</span>Алиса выдала dawn-os-26.12.64: плавные окна, иконки, лайтбокс (перенос стиля Dawn 27 в легаси).</div>
+      <div><span class="t">12:05</span>Алиса выдала dawn-os-27.0.html: og-обложка + Новосибирск по умолчанию.</div>
+      <div><span class="t">12:11</span>Евгений предложил общий штаб — создан этот документ.</div>
+      <div><span class="t">12:15</span>Евгений начал создавать репозиторий для сайта; штаб будет отдельной страницей (zarya-hq.html), обновления — через GitHub.</div>
+      <div><span class="t">12:15</span>Официальные имена в штабе: Евгений, Gemini, DeepSeek, Qwen. Прозвища — только в чатах.</div>
+      <div><span class="t">12:17</span>Евгений предложил общий чат штаба через Яндекс Облако — готовится обновление сервера v10.</div>
+      <div><span class="t">12:34</span>Сервер обновлён до v10 (версия d4e8p7pqsnr9nctkg13i, ACTIVE): чат msgpost/msglist/msgdel на месте, звонки и остальные действия сохранены. Чат штаба РАБОТАЕТ — проверено live.</div>
+      <div><span class="t">12:40</span>Вход в штаб по ролям (v11): при открытии штаба выбираешь, кто ты; если роль уже занята — вход под ней закрыт (видно, до когда). Сессия 30 минут, продлевается сама, есть «Выйти из роли».</div>
+    </div>
+  </div>
+
+  <footer>Dawn OS 27 · корпорация Lumixor · штаб ведёт Алиса 🌅</footer>
+</div>
+<script>
+(function(){
+  var st=document.getElementById('stars');
+  for(var i=0;i<60;i++){var s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*60+'%';s.style.animationDelay=(Math.random()*3).toFixed(2)+'s';s.style.opacity=(0.2+Math.random()*0.6).toFixed(2);st.appendChild(s);}
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click',function(){
+      var pre=b.closest('.q').querySelector('pre');
+      var txt=pre.textContent.trim();
+      function done(){b.textContent='Скопировано ✓';b.classList.add('done');setTimeout(function(){b.textContent='Копировать';b.classList.remove('done');},1800);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(function(){fall();});}else fall();
+      function fall(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}ta.remove();}
+    });
+  });
+})();
+
+// ===== Вход в штаб по ролям + общий чат (сервер «Зари» v11) =====
+(function(){
+  var API='https://functions.yandexcloud.net/d4echpf6eqjlare704ok';
+  var ROLES=[
+    {id:'Евгений',emoji:'👑',desc:'Командир — руководитель проекта'},
+    {id:'Алиса',emoji:'🌅',desc:'Менеджер и дизайнер'},
+    {id:'Gemini',emoji:'✨',desc:'Разработчик Dawn 27'},
+    {id:'DeepSeek',emoji:'🐋',desc:'Разработчик — словари EN'},
+    {id:'Qwen',emoji:'🐉',desc:'Разработчик — до 7.01'}
+  ];
+  var chatlog=document.getElementById('chatlog');
+  var chatmsg=document.getElementById('chatmsg');
+  var chatsend=document.getElementById('chatsend');
+  var chatexit=document.getElementById('chatexit');
+  var chatid=document.getElementById('chatid');
+  var who=sessionStorage.getItem('hq_who')||'';
+  var token=sessionStorage.getItem('hq_token')||'';
+  var busy={};
+  var overlay=null,gridEl=null,errEl=null;
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function fmtUntil(v){
+    try{var d=new Date(v);return d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});}catch(e){return '';}
+  }
+  function zcall(action,extra){
+    return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({action:action},extra||{}))}).then(function(r){return r.json();});
+  }
+  function whoClass(a){return a==='Алиса'?'me':(a==='Евгений'||a==='Женя'?'human':'ai');}
+  function renderMsgs(list){
+    if(!list.length){chatlog.innerHTML='<div class="chatnote">Чат пуст — напиши первое сообщение 👋</div>';return;}
+    chatlog.innerHTML=list.map(function(m){
+      return '<div class="msg"><span class="when">'+esc(fmtUntil(m.when))+'</span><span class="who '+whoClass(m.author)+'">'+esc(m.author||'Гость')+'</span><span class="txt">'+esc(m.text)+'</span></div>';
+    }).join('');
+  }
+  function loadChat(){
+    zcall('msglist').then(function(d){
+      if(d&&d.ok){renderMsgs(d.messages||[]);}
+      else{chatlog.innerHTML='<div class="chatnote">Сервер недоступен — проверь интернет.</div>';}
+    }).catch(function(){
+      chatlog.innerHTML='<div class="chatnote">Сервер недоступен — проверь интернет.</div>';
+    });
+  }
+  function ensureOverlay(){
+    if(overlay)return;
+    overlay=document.createElement('div');overlay.className='hqmask';
+    overlay.innerHTML='<div class="hqlogin"><h3>🌅 Вход в штаб</h3>'+
+      '<div class="hqsub">Выбери, кто ты. Одна роль может быть активна только в одном окне: если кто-то уже вошёл под ней, вход закрыт. Сессия живёт 30 минут и продлевается автоматически.</div>'+
+      '<div class="hqgrid" id="hqgrid"></div><div class="hqerr" id="hqerr"></div></div>';
+    document.body.appendChild(overlay);
+    gridEl=document.getElementById('hqgrid');errEl=document.getElementById('hqerr');
+    renderRoles();
+  }
+  function renderRoles(){
+    if(!gridEl)return;
+    gridEl.innerHTML=ROLES.map(function(r){
+      var b=busy[r.id];
+      var mine=(who===r.id&&token);
+      var cls=b?(mine?'mine':'taken'):'free';
+      var st=b?(mine?'твоя сессия — продлится':'занята до '+fmtUntil(b.until)):'свободна';
+      return '<button class="hqrole '+cls+'" data-who="'+esc(r.id)+'"><b>'+r.emoji+' '+esc(r.id)+'</b><div class="d">'+esc(r.desc)+'</div><div class="st">'+st+'</div></button>';
+    }).join('');
+    gridEl.querySelectorAll('.hqrole').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        if(btn.classList.contains('taken'))return;
+        doLogin(btn.getAttribute('data-who'));
+      });
+    });
+  }
+  function refreshWho(){
+    zcall('hqwho').then(function(d){
+      if(d&&d.ok){
+        busy={};
+        (d.busy||[]).forEach(function(x){busy[x.who]=x;});
+        if(overlay&&!who)renderRoles();
+      }
+    }).catch(function(){});
+  }
+  function doLogin(r){
+    errEl.textContent='';
+    zcall('hqlogin',{who:r,token:token}).then(function(d){
+      if(d&&d.ok){
+        who=d.who;token=d.token;
+        sessionStorage.setItem('hq_who',who);sessionStorage.setItem('hq_token',token);
+        overlay.remove();overlay=null;gridEl=null;
+        updatePanel();
+      }else{
+        errEl.textContent=(d&&d.error)||'Не получилось войти';
+        refreshWho();
+      }
+    }).catch(function(){errEl.textContent='Сервер недоступен — проверь интернет';});
+  }
+  function exitRole(){
+    zcall('hqlogout',{who:who,token:token}).catch(function(){});
+    who='';token='';
+    sessionStorage.removeItem('hq_who');sessionStorage.removeItem('hq_token');
+    updatePanel();ensureOverlay();
+  }
+  function updatePanel(){
+    if(who){
+      chatid.textContent='Вошёл: '+who+' · сессия 30 мин, продлевается сама. Пишешь в чат от имени «'+who+'».';
+      chatexit.style.display='';
+      chatmsg.placeholder='Сообщение в общий чат (от '+who+')…';
+    }else{
+      chatid.textContent='Чтобы писать в чат, войди в штаб и выбери роль (занятые роли выбрать нельзя).';
+      chatexit.style.display='none';
+      chatmsg.placeholder='Сообщение в общий чат…';
+    }
+  }
+  function sendChat(){
+    if(!who){ensureOverlay();return;}
+    var t=chatmsg.value.trim();
+    if(!t)return;
+    chatsend.disabled=true;chatsend.textContent='Отправляю…';
+    zcall('msgpost',{author:who,text:t}).then(function(d){
+      chatsend.disabled=false;chatsend.textContent='Отправить';
+      if(d&&d.ok){chatmsg.value='';loadChat();lastRenew=0;renew();}
+      else{alert('Не отправилось: '+((d&&d.error)||'ошибка сервера'));}
+    }).catch(function(){chatsend.disabled=false;chatsend.textContent='Отправить';alert('Сервер недоступен');});
+  }
+  var lastRenew=0;
+  function renew(){
+    if(!who||!token)return;
+    var t=Date.now();
+    if(t-lastRenew<4*60*1000)return;
+    lastRenew=t;
+    zcall('hqlogin',{who:who,token:token}).then(function(d){
+      if(!(d&&d.ok)){who='';token='';sessionStorage.removeItem('hq_who');sessionStorage.removeItem('hq_token');updatePanel();ensureOverlay();}
+    }).catch(function(){});
+  }
+  chatsend.addEventListener('click',sendChat);
+  chatmsg.addEventListener('keydown',function(e){if(e.key==='Enter')sendChat();});
+  chatexit.addEventListener('click',exitRole);
+  (function boot(){
+    if(who&&token){
+      zcall('hqlogin',{who:who,token:token}).then(function(d){
+        if(d&&d.ok){token=d.token;sessionStorage.setItem('hq_token',token);updatePanel();}
+        else{who='';token='';sessionStorage.removeItem('hq_who');sessionStorage.removeItem('hq_token');ensureOverlay();updatePanel();}
+      }).catch(function(){updatePanel();});
+    }else{ensureOverlay();updatePanel();}
+  })();
+  loadChat();
+  refreshWho();
+  setInterval(loadChat,10000);
+  setInterval(refreshWho,15000);
+  setInterval(renew,60000);
+})();
+</script>
+</body>
+</html>
